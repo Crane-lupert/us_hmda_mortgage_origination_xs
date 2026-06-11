@@ -2,7 +2,7 @@
 
 - Date: 2026-06-10
 - Batch: Iter 14 V-batch CLEAN LAUNCH-WITH-TAG
-- Repo (예정): `D:/vscode/us_hmda_mortgage_origination_xs/`
+- Repo (예정): `<internal>/us_hmda_mortgage_origination_xs/`
 - Verdict: **LAUNCH-with-tag** (Rule 9 P(fail) 30-70%, LDS 5/7 LIVE-DEPLOYABLE, SUBSTANTIAL 4/6)
 - Pod 후보: Banking / Mortgage Origination XS (post-2018 HMDA expanded fields)
 
@@ -29,11 +29,16 @@
   - N-power quarterly ≥19 (BORDERLINE 13-19, KILL <13)
   - WRDS dump-inspection snapshot (Day-0): `comp_na_daily_all.funda` + `crsp_a_stock.dsf` REAL ≥1KB stub-detect
   - **PROHIBITION (4-layer)**: `wrds.Connection()` 금지 + `OPENROUTER_API_KEY` direct lookup 금지 (shared_utils 경유 의무) — autopilot PROHIBITIONS + 외부 CLAUDE.md guardrails + `.claude/settings.json` deny list 동시 명시
-- **V4-11(b) Bonferroni-12** (3 metric × 2 cohort × 2 horizon, |t|>2.78):
+- **V4-11(b) Bonferroni-12 → Bonferroni-24 ESCALATED** (Day-1 audit 2026-06-10 sub-gate 3 reservation 활성화):
   - 3 metric: market share Δ / denial rate Δ (race-controlled) / origination volume Z-90d
   - 2 cohort: bank-holdings / non-bank originators
   - 2 forward: 30d CAR / 90d CAR
-  - PASS ≥3/12, BORDERLINE 2/12, KILL ≤1/12
+  - Base cells = 12; portfolio-level FDR escalation = 24 (V4 12 + U1 12 joint)
+  - U1 cohort overlap ~100/110 (≈91%) > 60 floor → Bonferroni-24 LOCKED
+  - **t-critical revised: |t| > 3.09** (α=0.05/24=0.00208, two-sided; was 2.78)
+  - V4-alone PASS gate: ≥3/12 cells |t|>3.09 / BORDERLINE 2/12 / KILL ≤1/12
+  - Joint V4+U1 PASS gate: ≥3/24 cells |t|>3.09 / BORDERLINE 2/24 / KILL ≤1/24
+  - SoT: `audits/v4_day1_evidence.md` §H
 - **V4-11(c) Net Sharpe** post-15bps ≥0.30 (BORDERLINE 0.21-0.30, KILL <0.21)
 - **V4-11(d) Anchor faithfulness** ≥SUBSTANTIAL via Buchak 2018 JFE + Bhutta 2025 JF mechanism transfer; PARTIAL/MECHANICAL → FROZEN-TWO-LAYER
 
@@ -74,7 +79,7 @@
 
 ## §4 Stage 0 sub-gate (4종 CRITICAL — Phase 0 진입 전 모두 PASS)
 
-상세는 `D:/vscode/meta-harness/audits/2026-06-10-V4-hmda-mortgage-origination-bootstrap-review.md` §4 참조.
+상세는 `<internal>/meta-harness/audits/2026-06-10-V4-hmda-mortgage-origination-bootstrap-review.md` §4 참조.
 
 1. **V4-Stage0-1** Anchor cite-table 정정 (Begley 2021 JFE / Avery 2007 JRER / Hertzberg scope 제거)
 2. **V4-Stage0-2** T6 FFIEC differentiation (origination flow vs balance-sheet 분리; T6 변수 사용 0건)
@@ -84,7 +89,7 @@
 ## §5 Data layout
 
 ```
-D:/vscode/us_hmda_mortgage_origination_xs/
+<internal>/us_hmda_mortgage_origination_xs/
   ├─ data/
   │   ├─ hmda_lar/                 # CFPB bulk CSV (annual 2018-2024)
   │   ├─ hmda_dynamic/             # CFPB Dynamic snapshot (quarterly proxy)
@@ -136,7 +141,7 @@ D:/vscode/us_hmda_mortgage_origination_xs/
 
 1. `audits/v4_day1_evidence.md` (Day 1)
 2. `audits/v4_phase0_results.md` (Gate A-D + Bonferroni-12 cell table)
-3. `D:/vscode/meta-harness/audits/{date}-V4-{outcome}-close-report.md` (autopilot 자동 §1-6)
+3. `<internal>/meta-harness/audits/{date}-V4-{outcome}-close-report.md` (autopilot 자동 §1-6)
 
 ## §10 Budget
 
@@ -144,6 +149,6 @@ D:/vscode/us_hmda_mortgage_origination_xs/
 
 ## §11 Cross-reference
 
-- Bootstrap review: `D:/vscode/meta-harness/audits/2026-06-10-V4-hmda-mortgage-origination-bootstrap-review.md`
-- Autopilot prompt SoT: `D:/vscode/meta-harness/audits/2026-06-10-V4-autopilot-prompt.txt`
-- Close-report 위치 (mandatory): `D:/vscode/meta-harness/audits/{date}-V4-{outcome}-close.md`
+- Bootstrap review: `<internal>/meta-harness/audits/2026-06-10-V4-hmda-mortgage-origination-bootstrap-review.md`
+- Autopilot prompt SoT: `<internal>/meta-harness/audits/2026-06-10-V4-autopilot-prompt.txt`
+- Close-report 위치 (mandatory): `<internal>/meta-harness/audits/{date}-V4-{outcome}-close.md`

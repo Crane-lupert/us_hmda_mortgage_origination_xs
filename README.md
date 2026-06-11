@@ -6,7 +6,7 @@ HMDA Mortgage Origination Database → 미국 mortgage lender XS forward CAR + �
 Phase 0 entry — bootstrapped 2026-06-10. iter 14 V-batch. Rule 9 LAUNCH-with-tag P(fail) 30-70%, LDS LIVE-DEPLOYABLE 5/7.
 
 ## Quick links
-- SoT: `D:/vscode/meta-harness/audits/2026-06-10-V4-*.md`
+- SoT: `<internal>/meta-harness/audits/2026-06-10-V4-*.md`
 - Spec: SPEC.md / CLAUDE.md
 
 ## Anchors (cite-table 정정 의무)
